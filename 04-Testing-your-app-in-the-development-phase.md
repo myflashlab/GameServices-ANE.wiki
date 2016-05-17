@@ -4,16 +4,16 @@ On the Air side though, for as long as you are testing and developing your app, 
 
 * In your manifest .xml file, for the iOS side of your project, in the ```Entitlements``` tag, make sure you have set the ```get-task-allow``` key to ```true```
 ```xml
-		<key>get-task-allow</key>
-		<!-- set to 'false' for adHoc or production builds -->
-		<true/>
+<key>get-task-allow</key>
+<!-- set to 'false' for adHoc or production builds -->
+<true/>
 ```
 
 * Again on the ```Entitlements``` tag, make sure you have set the environment to ```development```
 ```xml
-		<key>aps-environment</key>
-		<!-- set to 'production' for adHoc or production builds -->
-		<string>development</string>
+<key>aps-environment</key>
+<!-- set to 'production' for adHoc or production builds -->
+<string>development</string>
 ```
 
 * And finally when you are in development mode, make sure you are sending the ```false``` parameter to the ANE initializer method.
