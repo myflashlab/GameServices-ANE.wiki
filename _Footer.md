@@ -1,1 +1,1 @@
-Enjoy building Flash apps – With ♥ from [MyFlashLabs Team](http://www.myflashlabs.com)
+Enjoy building Air apps – With ♥ from [MyFlashLabs Team](http://www.myflashlabs.com)
