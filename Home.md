@@ -1,1 +1,5 @@
-Welcome to the GameServices-ANE wiki!
+Thanks for your interest in our Games Services Air Native Extension. This Wiki includes all the information you would need to setup these services in your Air game. If this is your first time trying Google Games Services, please take your time and first read the **Understanding Google Play Games Services concepts** section to get an idea of what you can do with this ANE. The second step is to **Setup your Google Play Games Services** in your Google Play Developer Console to receive your OAuth2 client ID which you should later enter into your Air manifest .xml file. This is required so your game can understand how to connect to your game settings.
+
+###Get started with Games Services###
+[Understanding Google Play Games Services concepts](https://github.com/myflashlab/GameServices-ANE/wiki/01-Understanding-Google-Play-Games-Services-concepts)  
+[Setting up Games Services in Google Play Developer Console](https://github.com/myflashlab/GameServices-ANE/wiki/02-Setting-up-Games-Services-in-Google-Play-Developer-Console)  
