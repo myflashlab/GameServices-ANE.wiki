@@ -2,7 +2,7 @@ You certainly can't develop your game without testing how things work in real wo
 
 On the Air side though, for as long as you are testing and developing your app, you must make sure the following setups are correctly set.
 
-* In your manifest .xml file, for the iOS side of your project, in the ```Entitlements``` tag, make sure you have set the ```get-task-allow``` key to ```true```
+* In your [manifest .xml file](https://github.com/myflashlab/GameServices-ANE/blob/master/FD/application.xml), for the iOS side of your project, in the ```Entitlements``` tag, make sure you have set the ```get-task-allow``` key to ```true```
 ```xml
 <key>get-task-allow</key>
 <!-- set to 'false' for adHoc or production builds -->
