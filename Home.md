@@ -2,6 +2,8 @@ Thanks for your interest in our Games Services Air Native Extension. This Wiki i
 
 After going with the above four steps, you will be ready to publish your game and go live.
 
+NOTE: Whenever you feel comfortable, you may find reading [this post](https://developers.google.com/games/services/checklist) very helpful. Google has written a very detailed list of best practices on how you should treat the logic of your game when using the Games Services.
+
 ###Get started with Games Services###
 [01 Understanding Google Play Games Services concepts](https://github.com/myflashlab/GameServices-ANE/wiki/01-Understanding-Google-Play-Games-Services-concepts)  
 [02 Setting up Games Services in Google Play Developer Console](https://github.com/myflashlab/GameServices-ANE/wiki/02-Setting-up-Games-Services-in-Google-Play-Developer-Console)  
