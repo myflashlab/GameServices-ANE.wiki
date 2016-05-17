@@ -1,0 +1,1 @@
+Before adding Games Services ANE to your mobile project, it's a very good idea to first understand the concept of how it works. Google has wrote a very detailed documentation on different parts of this service. After reading each part, you will clearly know it works
