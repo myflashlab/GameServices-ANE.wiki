@@ -9,7 +9,6 @@ NOTE: Whenever you feel comfortable, you may find reading [this post](https://de
 [02 Setting up Games Services in Google Play Developer Console](https://github.com/myflashlab/GameServices-ANE/wiki/02-Setting-up-Games-Services-in-Google-Play-Developer-Console)  
 [03 Configuring Games Services based on your game needs](https://github.com/myflashlab/GameServices-ANE/wiki/03-Configuring-Games-Services-based-on-your-game-needs)  
 [04 Testing your app in the development phase](https://github.com/myflashlab/GameServices-ANE/wiki/04-Testing-your-app-in-the-development-phase)  
-[05 Publishing your game](https://github.com/myflashlab/GameServices-ANE/wiki/05-Publishing-your-game)  
 
 ###Developer's Guide###
 [Preparing the Air side](https://github.com/myflashlab/GameServices-ANE/wiki/A.-Preparing-the-Adobe-Air-side)  
