@@ -26,3 +26,7 @@ The Google Play Games events service allows you to collect cumulative data gener
 > ##Saved Games
 The Saved Games service gives you a convenient way to save your players' game progression to Google's servers. Your game can retrieve the saved game data to allow returning players to continue a game at their last save point from any device.  
 [Read more...](https://developers.google.com/games/services/common/concepts/savedgames)
+
+##REST API
+After a successful initialization and signing-in, your app will receive a valid access-token key for the current player so you can deep dive into whatever features the Google Games REST API provides. One of the main usages of the REST API when using the Game Services ANE is to load graphics/images of players' avatars or achievement, leaderboards banners etc.  
+[Read more...](https://developers.google.com/games/services/web/gettingstarted#common_rest_calls)
