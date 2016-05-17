@@ -10,3 +10,13 @@ NOTE: Whenever you feel comfortable, you may find reading [this post](https://de
 [03 Configuring Games Services based on your game needs](https://github.com/myflashlab/GameServices-ANE/wiki/03-Configuring-Games-Services-based-on-your-game-needs)  
 [04 Testing your app in the development phase](https://github.com/myflashlab/GameServices-ANE/wiki/04-Testing-your-app-in-the-development-phase)  
 [05 Publishing your game](https://github.com/myflashlab/GameServices-ANE/wiki/05-Publishing-your-game)  
+
+###Developer's Guide###
+[Initializing and sign-in](https://github.com/myflashlab/GameServices-ANE/wiki/A.-initializing-and-sign-in)  
+[Achievements](https://github.com/myflashlab/GameServices-ANE/wiki/B.-Achievements)  
+[Leaderboards](https://github.com/myflashlab/GameServices-ANE/wiki/C.-Leaderboards)  
+[Cloud Game Saves](https://github.com/myflashlab/GameServices-ANE/wiki/D.-Cloud-Game-Saves)  
+[Events & Quests](https://github.com/myflashlab/GameServices-ANE/wiki/E.-Events-&-Quests)  
+[Real-time Multiplayer](https://github.com/myflashlab/GameServices-ANE/wiki/F.-Real-time-multiplayer)  
+[Turn-based Multiplayer](https://github.com/myflashlab/GameServices-ANE/wiki/G.-Turn-based-Multiplayer)  
+[REST API](https://github.com/myflashlab/GameServices-ANE/wiki/H.-Accessing-Games-REST-API)  
