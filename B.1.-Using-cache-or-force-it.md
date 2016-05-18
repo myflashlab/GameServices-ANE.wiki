@@ -1,0 +1,7 @@
+When calling different Game Services API calls, there is a parameter known as ```$immediate``` which it's job is to make sure the API call you have triggered is effected immediately. [take a look at the asdoc for the unlock() method for example](http://myflashlab.github.io/asdoc/com/myflashlab/air/extensions/gameServices/google/achievement/ApiAchievements.html#unlock%28%29) BUT, this is only true on the Android side! The native iOS SDK does not have such a feature and all the calls will use the SDK cache by default. 
+
+As it's obviuse, when you are forcing the Android SDK to commit changes to Google servers immediately, the returned results will be delayed a few seconds. but when you are easy on that and let the cache system does it's job, you will notice that everything happens as fast as the iOS side.
+
+So, we had a long fight here at myflashlabs office between the iOS and Android teams to decide if we must eventually let the end developers have access to this parameter or not! So, the Android team won the battle and the parameter IS available as you can see but it works on the Android side only.
+
+In brief, If you wish the Android and iOS side perform the method calls with an equivelant speed, just turn the ```$immediate``` parameter off when you are calling the methods.
