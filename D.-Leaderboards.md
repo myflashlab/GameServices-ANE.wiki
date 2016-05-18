@@ -13,6 +13,9 @@ When making calls to update and load player scores, make sure to also follow the
 ### Displaying a leaderboard ###
 To display a leaderboard you have two options, either load player scores using the methods in [Leaderboard API](http://myflashlab.github.io/asdoc/com/myflashlab/air/extensions/gameServices/google/leaderboard/package-detail.html). Or call [	
 showNativeWindow](http://myflashlab.github.io/asdoc/com/myflashlab/air/extensions/gameServices/google/leaderboard/ApiLeaderboards.html#showNativeWindow()) and passing in the LEADERBOARD_ID, timespan in which you wish to show the information and the collection type which can be either ```COLLECTION_SOCIAL``` or ```COLLECTION_PUBLIC```.
+```actionscript
+GameServices.google.leaderboards.showNativeWindow("LEADERBOARD_ID", GameServices.TIME_SPAN_ALL_TIME, GameServices.COLLECTION_SOCIAL);
+```
 
 An example of the default leaderboard UI is shown below in iOS and Android respectfully.
 
