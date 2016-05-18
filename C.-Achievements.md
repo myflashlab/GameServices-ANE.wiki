@@ -19,8 +19,8 @@ GameServices.google.achievements.showNativeWindow();
 ```
 An example of the default achievements UI is shown below in iOS and Android respectfully.
 
-**How it look in iOS:**
+**How it looks in iOS:**
 ![Achievements in iOS](http://myflashlab.github.io/wiki_img/Achievements_iOS.PNG)
 
-**How it look in Android:**
+**How it looks in Android:**
 ![Achievements in Android](http://myflashlab.github.io/wiki_img/Achievements_Android.png)
