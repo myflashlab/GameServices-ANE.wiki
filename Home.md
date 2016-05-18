@@ -4,13 +4,13 @@ After going with the above four steps, you will be ready to publish your game an
 
 NOTE: Whenever you feel comfortable, you may find reading [this post](https://developers.google.com/games/services/checklist) very helpful. Google has written a very detailed list of best practices on how you should treat the logic of your game when using the Games Services.
 
-###Get started with Games Services###
+### Get started with Games Services ###
 [01 Understanding Google Play Games Services concepts](https://github.com/myflashlab/GameServices-ANE/wiki/01-Understanding-Google-Play-Games-Services-concepts)  
 [02 Setting up Games Services in Google Play Developer Console](https://github.com/myflashlab/GameServices-ANE/wiki/02-Setting-up-Games-Services-in-Google-Play-Developer-Console)  
 [03 Configuring Games Services based on your game needs](https://github.com/myflashlab/GameServices-ANE/wiki/03-Configuring-Games-Services-based-on-your-game-needs)  
 [04 Testing your app in the development phase](https://github.com/myflashlab/GameServices-ANE/wiki/04-Testing-your-app-in-the-development-phase)  
 
-###Developer's Guide###
+### Developer's Guide ###
 [Preparing the Air side](https://github.com/myflashlab/GameServices-ANE/wiki/A.-Preparing-the-Adobe-Air-side)  
 [Initializing and sign-in](https://github.com/myflashlab/GameServices-ANE/wiki/B.-initializing-and-sign-in)  
 [Achievements](https://github.com/myflashlab/GameServices-ANE/wiki/C.-Achievements)  

@@ -1,4 +1,4 @@
-##Embeding the Game Services ANE into your project
+## Embeding the Game Services ANE into your project ##
 implementing the Game Services ANE into your current Air project is similar to all the other ANEs you have embedded before. There is nothing special about this one. The only thing that you must consider is that this Game Services ANE will not work unless you have added the dependency ANEs to your project. The following dependencies are required to be added to the ```<extensions>``` tag of your air manifest .xml file. Here's the complete list of ANEs you need to implement into your project for the Game Services to work properly in your Air project:
 
 ```xml
@@ -28,7 +28,7 @@ To test if you have successfully embedded the ANE, import ```import com.myflashl
 - Make sure you have copied the [iOS frameworks](https://github.com/myflashlab/GameServices-ANE/blob/master/GPG_FRAMEWORKS.zip) to "YOU_AIR_SDK\lib\aot\stub"
 - Double check if you have added [the iOS resources](https://github.com/myflashlab/GameServices-ANE/tree/master/FD/bin) to your bin folder (next to the main .swf of your project)
 
-##Configuring the Air manifest .xml file
+## Configuring the Air manifest .xml file ##
 When you are sure that you have successfully implemented the ANE into your project, it's time to set the Air manifest file so your app can correctly communicate with the Google Games Services servers. If you have not yet created your OAuth client ID explained in [Step 2](https://github.com/myflashlab/GameServices-ANE/wiki/02-Setting-up-Games-Services-in-Google-Play-Developer-Console), please go back and generate that ID first before continuing here.
 
 **Manifest setup required for the Android side:**  
