@@ -1,5 +1,7 @@
 **NOTE:** checkout the [sample codes here](https://github.com/myflashlab/GameServices-ANE/tree/master/FD/src) and try to compile and run them. you might find these sample codes very helpful as they are practically using all the theory I am explaining here in this wiki.
 
+**DISCRIMINATION:** We have copied and when needed has modified the Google documents so it will fit the needs of Adobe Air community. If you wish to see the original documentations in Android/iOS, [visit here](https://developers.google.com/games/services/android/quickstart). But if you are interested to do things in Adobe Air, then you are in the right place.
+
 ----
 ### Updating the player's score ###
 When the player's score changes (for example, when the player finishes the game), your game can update their score on the leaderboard by calling [submitScore()](http://myflashlab.github.io/asdoc/com/myflashlab/air/extensions/gameServices/google/leaderboard/ApiLeaderboards.html#submitScore()), and passing in the LEADERBOARD_ID and the raw score value and an optional metadata about the score.
