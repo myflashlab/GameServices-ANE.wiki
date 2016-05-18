@@ -13,7 +13,7 @@ GameServices.google.achievements.increment("ACHIEVEMENT_ID", 1);
 You do not need to write additional code to unlock the achievement; Google Play games services automatically unlocks the achievement once it reaches its required number of steps.
 
 ### Displaying achievements ###
-To show a player's achievements you have two options, either user the [load()](http://myflashlab.github.io/asdoc/com/myflashlab/air/extensions/gameServices/google/achievement/ApiAchievements.html#load%28%29) method and listen for the [AchievementsEvents.LOAD](http://myflashlab.github.io/asdoc/com/myflashlab/air/extensions/gameServices/google/events/AchievementsEvents.html#LOAD) event. OR call ```showNativeWindow()``` method as follow:
+To show a player's achievements you have two options, either use the [load()](http://myflashlab.github.io/asdoc/com/myflashlab/air/extensions/gameServices/google/achievement/ApiAchievements.html#load%28%29) method and listen for the [AchievementsEvents.LOAD](http://myflashlab.github.io/asdoc/com/myflashlab/air/extensions/gameServices/google/events/AchievementsEvents.html#LOAD) event. OR call ```showNativeWindow()``` method as follow:
 ```actionscript
 GameServices.google.achievements.showNativeWindow();
 ```
