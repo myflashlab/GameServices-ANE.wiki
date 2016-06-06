@@ -12,6 +12,7 @@ implementing the Game Services ANE into your current Air project is similar to a
 	<extensionID>com.myflashlab.air.extensions.dependency.googlePlayServices.plus</extensionID>
 	<extensionID>com.myflashlab.air.extensions.dependency.googlePlayServices.base</extensionID>
 	<extensionID>com.myflashlab.air.extensions.dependency.googlePlayServices.basement</extensionID>
+	<extensionID>com.myflashlab.air.extensions.dependency.googlePlayServices.auth.base</extensionID>
 	
 	<!-- And finally embed the main gameServices ANE -->
 	<extensionID>com.myflashlab.air.extensions.gameServices</extensionID>
@@ -118,7 +119,7 @@ Now you need to add the ```Entitlements``` tag
 		<key>keychain-access-groups</key>
 		<array>
 			<!-- Replace this with your own apple access group key -->
-			<string>56BX2RU6EZ.*</string>		
+			<string>XXXXXXXXXX.*</string>		
 		</array>
 		
 		<key>get-task-allow</key>
@@ -127,11 +128,11 @@ Now you need to add the ```Entitlements``` tag
 		
 		<key>application-identifier</key>
 		<!-- Replace this with your own apple access group key -->
-		<string>56BX2RU6EZ.com.site.myapp</string>
+		<string>XXXXXXXXXX.com.site.myapp</string>
 		
 		<key>com.apple.developer.team-identifier</key>
 		<!-- Replace this with your own apple access group key -->
-		<string>56BX2RU6EZ</string>
+		<string>XXXXXXXXXX</string>
 		
 		<key>aps-environment</key>
 		<!-- set to 'production' for adHoc or production builds -->
