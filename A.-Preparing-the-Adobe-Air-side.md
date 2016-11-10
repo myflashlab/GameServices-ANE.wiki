@@ -17,6 +17,9 @@ implementing the Game Services ANE into your current Air project is similar to a
 	<!-- And finally embed the main gameServices ANE -->
 	<extensionID>com.myflashlab.air.extensions.gameServices</extensionID>
 	
+	<!-- Required if you are targeting AIR 24+ and have to take care of Permissions mannually -->
+	<extensionID>com.myflashlab.air.extensions.permissionCheck</extensionID>
+	
   </extensions>
 ```
 

@@ -12,6 +12,7 @@ NOTE: Whenever you feel comfortable, you may find reading [this post](https://de
 
 ### Developer's Guide ###
 [Preparing the Air side](https://github.com/myflashlab/GameServices-ANE/wiki/A.-Preparing-the-Adobe-Air-side)  
+[Take care of Android Permissions](https://github.com/myflashlab/GameServices-ANE/wiki/A.1.Take-care-of-Android-Permissions)
 [Initializing and sign-in](https://github.com/myflashlab/GameServices-ANE/wiki/B.-initializing-and-sign-in)  
 [Achievements](https://github.com/myflashlab/GameServices-ANE/wiki/C.-Achievements)  
 [Leaderboards](https://github.com/myflashlab/GameServices-ANE/wiki/D.-Leaderboards)  
