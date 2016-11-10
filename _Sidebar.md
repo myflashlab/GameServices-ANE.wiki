@@ -2,7 +2,7 @@
 
 ----------------------------
 1. [Understanding Games Services](https://github.com/myflashlab/GameServices-ANE/wiki/01-Understanding-Google-Play-Games-Services-concepts)
-2. [Setting up the developer console](https://github.com/myflashlab/GameServices-ANE/wiki/02-Setting-up-Games-Services-in-Google-Play-Developer-Console)
+2. [Setting the developer console](https://github.com/myflashlab/GameServices-ANE/wiki/02-Setting-up-Games-Services-in-Google-Play-Developer-Console)
 3. [Configuring Games Services](https://github.com/myflashlab/GameServices-ANE/wiki/03-Configuring-Games-Services-based-on-your-game-needs)
 4. [Testing in development](https://github.com/myflashlab/GameServices-ANE/wiki/04-Testing-your-app-in-the-development-phase)
 
