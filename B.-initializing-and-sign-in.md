@@ -1,115 +1,177 @@
-**NOTE:** checkout the [sample codes here](https://github.com/myflashlab/GameServices-ANE/tree/master/FD/src) and try to compile and run them. you might find these sample codes very helpful as they are practically using all the theory I am explaining here in this wiki.
-
-----
-
-In the [previous step](https://github.com/myflashlab/GameServices-ANE/wiki/A.-Preparing-the-Adobe-Air-side) you found out how you should implement the Game Services into your project and how you should set the [Air manifest .xml file](https://github.com/myflashlab/GameServices-ANE/blob/master/FD/application.xml). From here on, we will fully concentrate on the Actionscript part and you will see how different functionalities are used within the Game Services ANE.
-
-The basic import statements for making the user-login happen in your game are as follow.
-```actionscript
-// This is the main entry point for the Game Services ANE
-import com.myflashlab.air.extensions.gameServices.GameServices;
-
-// All events are inside the com.myflashlab.air.extensions.gameServices.google.events package
-import com.myflashlab.air.extensions.gameServices.google.events.AuthEvents;
-
-// on a successful login, you will receive some information about the signed-in user (NO, you will not receive email address or access token of the user here!)
-import com.myflashlab.air.extensions.gameServices.google.player.Player;
-import com.myflashlab.air.extensions.gameServices.google.player.PlayerLevel;
-```
-If you are using other functionalities like Achievements, you would need to import some other classes. you may refer to the [sample codes](https://github.com/myflashlab/GameServices-ANE/tree/master/FD/src) to know more about the required import statements for each functionality.
-
-### Initializing the Game Services ###
-The first thing you would do in your project is to initialize the Game Services by calling the ```init``` method and then listen to the ```AuthEvents.INIT``` event to know when the ANE is ready to be used.
-```actionscript
-// initialize the Game Services and wait for a successful init call before doing anything else
-GameServices.init(false); // set this to 'true' when you are building for production (or adHoc on iOS)
-GameServices.google.auth.addEventListener(AuthEvents.INIT, onInit);
-```
-
-The ```onInit``` callback will tell you how the process of initialization went so you can notify your users if necessary. for example if the result is ```SERVICE_VERSION_UPDATE_REQUIRED``` it means that you must tell your user to update the Google app on their Android device because the current version they have is too old! If you may know, such result cannot be returned on the iOS side because on the iOS side of this ANE, the required Game Services libraries are embedded inside your own app. Anyway, the ```GameServices.SUCCESS``` is the ONLY result which you should count on when you are dealing with Games Services.
+## Authentication ##
+As stated before, user authentication happens in the GoogleSignIn ANE. So before initializing the GameServices ANE, you need to make sure the user is signed in. Sign in users to your app like below:
 
 ```actionscript
-function onInit(e:AuthEvents):void
+// depending on your app design, you must customize the Signin Options
+// If you want GoogleGames signin only, do like below:
+var options:GSignInOptions = new GSignInOptions();
+options.gamesSignIn = true; // set to true if you are working with Google Games Services ANE.
+
+// you don't want to bother users with a permission page, right? so set these to false 
+// and don't ask for extra access scopes.
+options.requestId = false;
+options.requestProfile = false;
+options.requestEmail = false;
+
+// IMPORTANT: if you are not using Game Save Snapshots, you would not need GScopes.DRIVE_APPFOLDER
+options.requestScopes = [
+	"https://www.googleapis.com/auth/games", // must be set for games
+	GScopes.DRIVE_APPFOLDER // optional and only needed if you are using Game Save Snapshots
+];
+
+// then pass the options to the initialization method of the GSignIn ANE
+GSignIn.init(options);
+
+// Finally, add listeners
+GSignIn.listener.addEventListener(GSignInEvents.SILENT_SIGNIN_SUCCESS, onSilentSigninSuccess);
+GSignIn.listener.addEventListener(GSignInEvents.SILENT_SIGNIN_FAILURE, onSilentSigninFailure);
+GSignIn.listener.addEventListener(GSignInEvents.SIGNIN_SUCCESS, onSigninSuccess);
+GSignIn.listener.addEventListener(GSignInEvents.SIGNIN_FAILURE, onSigninFailure);
+GSignIn.listener.addEventListener(GSignInEvents.SIGNOUT_SUCCESS, onSignoutSuccess);
+GSignIn.listener.addEventListener(GSignInEvents.SIGNOUT_FAILURE, onSignoutFailure);
+
+// check if user is already loggedin or not
+var account:GAccount = GSignIn.signedInAccount;
+if(account)
 {
-	// status code indicating whether Game Services can run in your app or not.
-	if (e.status == GameServices.SUCCESS)
-	{
-		onSuccessfullInit();
-	}
-	else
-	{
-		trace("there's something wrong!")
-	}
-	
-	trace("onInit result = " + e.status);
+	initGames(); // here, you will initialize the GameServices ANE
+}
+else
+{
+	// You should first check if user can signin silently, if she can't, use the signin() method
+	GSignIn.silentSignIn();
+}
+
+function onSigninSuccess(e:GSignInEvents):void
+{
+	trace("e.account.scopes: "+ e.account.scopes);
+	initGames();
+}
+
+function onSilentSigninSuccess(e:GSignInEvents):void
+{
+	initGames();
 }
 ```
-
-### Understanding the sign-in logic of Game Services ###
-When working with Game Services ANE, there is a concept called *silent login try* which you must consider when building your game sign-in logic. After a successful initialization, you must listen for the event ```AuthEvents.TRYING_SILENT_LOGIN``` to check if the ANE can sign-in the player automatically or not. You should know that this would happen only if the player had logged in to your game before and she had not explicitly logged out yet. This is a very user-friendly approach because it would be very annoying to ask users to login to your game every time they start your app. So, after the successful initialization, listen to the following event and decide if you should show a login button? OR you may continue to your game.
+When the user is logged in successfully, you can initialize the GameServices ANE. Just remember that if you are signing out a user, for example by calling ```GSignIn.signOut();``` you must call ```Games.dismiss();``` when the signout happens:
 
 ```actionscript
-GameServices.google.auth.addEventListener(AuthEvents.TRYING_SILENT_LOGIN, onSilentTry);
-function onSilentTry(e:AuthEvents):void
+GSignIn.listener.addEventListener(GSignInEvents.SIGNOUT_SUCCESS, onSignoutSuccess);
+
+function onSignoutSuccess(e:GSignInEvents):void
 {
-	if (e.canDoSilentLogin)
+	Games.dismiss();
+}
+```
+## Initialization ##
+Initializing and using Game services couldn't be easier than this, all you have to do is to initialize it and then listen to the events. **user must be already logged in of course.**
+
+```actionscript
+Games.init();
+
+if(!Games.listener.hasEventListener(GamesEvents.CONNECT_SUCCESS))
+{
+	Games.listener.addEventListener(GamesEvents.CONNECT_SUCCESS, onConnectSuccess);
+	Games.listener.addEventListener(GamesEvents.CONNECT_FAILURE, onConnectFailure);
+
+	// There's no need to add this listener, it just shows you some more information about
+	// how activities inside the ANE are doing.
+	Games.listener.addEventListener(GamesEvents.ACTIVITY_RESULT_CODES, onActivityResultCodes);
+}
+
+// If you are using Multiplayer RealTime API, you would also need to listen to the following events
+if(!Games.realtime.hasEventListener(GamesEvents.REAL_TIME_ROOM_CREATED))
+{
+	Games.realtime.addEventListener(GamesEvents.REAL_TIME_ROOM_CREATED, onRoomCreated);
+	Games.realtime.addEventListener(GamesEvents.REAL_TIME_ROOM_CONNECTED, onRoomConnected);
+	Games.realtime.addEventListener(GamesEvents.REAL_TIME_ROOM_JOINED, onRoomJoined);
+	Games.realtime.addEventListener(GamesEvents.REAL_TIME_ROOM_LEFT, onRoomLeft);
+	
+	Games.realtime.addEventListener(GamesEvents.ROOM_STATUS_UPDATED, onRoomStatusUpdated);
+	Games.realtime.addEventListener(GamesEvents.WAITING_ROOM_WINDOW_DISMISSED, onWaitingRoomDismissed);
+	Games.realtime.addEventListener(GamesEvents.WAITING_ROOM_WINDOW_FAILURE, onWaitingRoomFailure);
+	Games.realtime.addEventListener(GamesEvents.WAITING_ROOM_RESULT, onWaitingRoomResult);
+	
+	Games.realtime.addEventListener(GamesEvents.MESSAGE_SENT, onMessageSent);
+	Games.realtime.addEventListener(GamesEvents.MESSAGE_RECEIVED, onMessageReceived);
+	
+	Games.invitations.addEventListener(GamesEvents.INVITE_PLAYERS_WINDOW_FAILURE, onInvitingPlayersWinFailure);
+	Games.invitations.addEventListener(GamesEvents.INVITING_PLAYERS_RESULT, onInvitingPlayersResult);
+	Games.invitations.addEventListener(GamesEvents.INVITATION_RECEIVED, onInvitationReceived);
+	Games.invitations.addEventListener(GamesEvents.INVITATION_REMOVED, onInvitationRemoved);
+}
+
+function onConnectFailure(e:GamesEvents):void
+{
+	trace("onConnectFailure: " + e.msg);
+}
+
+function onActivityResultCodes(e:GamesEvents):void
+{
+	// https://developers.google.com/android/reference/com/google/android/gms/games/GamesActivityResultCodes
+	trace("onActivityResultCodes: " + e.status);
+}
+
+function onConnectSuccess(e:GamesEvents):void
+{
+	trace("displayName: " + e.player.displayName);
+	trace("id: " + e.player.id);
+	trace("lastPlayedTimestamp: " + e.player.lastPlayedTimestamp);
+	trace("title: " + e.player.title);
+	trace("retrievedTimestamp: " + e.player.retrievedTimestamp);
+	trace("hasHiResImage: " + e.player.hasHiResImage);
+	trace("hasIconImage: " + e.player.hasIconImage);
+
+	if(e.player.levelInfo)
 	{
-		// connecting to Game Services...
-		// you should listen for the AuthEvents.LOGIN and AuthEvents.ERROR
-		// to know the result of the sign-in process
-	}
-	else
-	{
-		// If the ANE cannot sign-in the player automatically, you must place
-		// a login button in your game screen so they can hit and sign-in manually.
+		trace("levelInfo.currentXpTotal: " + e.player.levelInfo.currentXpTotal);
+		trace("levelInfo.isMaxLevel: " + e.player.levelInfo.isMaxLevel);
+		trace("levelInfo.lastLevelUpTimestamp: " + e.player.levelInfo.lastLevelUpTimestamp);
+		
+		trace("levelInfo.currentLevel.levelNumber: " + e.player.levelInfo.currentLevel.levelNumber);
+		trace("levelInfo.currentLevel.maxXp: " + e.player.levelInfo.currentLevel.maxXp);
+		trace("levelInfo.currentLevel.minXp: " + e.player.levelInfo.currentLevel.minXp);
+		
+		trace("levelInfo.nextLevel.levelNumber: " + e.player.levelInfo.nextLevel.levelNumber);
+		trace("levelInfo.nextLevel.maxXp: " + e.player.levelInfo.nextLevel.maxXp);
+		trace("levelInfo.nextLevel.minXp: " + e.player.levelInfo.nextLevel.minXp);
 	}
 }
 ```
+## Loading images ##
+There are many different graphics you may like to load when using the GameServices ANE. For example if a player has an icon image and you would like to load it in your app, you will have two options. the first option would be to use Games REST API and find the URL of the image file you need and load it normally with AIR. But there's a second solution and an easier one. You may use the methods of this ANE and it will take care of loading the image files for you.
 
-No matter if the ANE can sign-in the player in automatically or the player has hit the login button manually, you should listen for the results of this process.
-```actionscript
-GameServices.google.auth.addEventListener(AuthEvents.LOGIN, onLoginSuccess);
-GameServices.google.auth.addEventListener(AuthEvents.ERROR, onLoginError);
-```
-
-Manually starting the sign-in process is very easy! just call the following method and the ANE will take care of the rest for you.
-```actionscript
-GameServices.google.auth.login();
-```
-
-As soon as the player signs-in to your game, you will have access to her Google playing information and her game level information and xp. take the following as an example on how to retrive those information.
+Take the sample code above as an example. If you want to load the user's HiResImage, here's what you could do:
 
 ```actionscript
-function onLoginSuccess(e:AuthEvents):void
+if(e.player.hasHiResImage)
 {
-	trace("displayName = " + 				e.player.displayName);
-	trace("id = " + 						e.player.id);
-	trace("title = " + 						e.player.title);
-	trace("xp = " + 						e.player.xp);
-	
-	if (e.player.lastLevelUpTimestamp) // it will be null if the player has not leveled up yet!
+	e.player.loadHiResImg(false, function ($file:File) 
 	{
-		trace("lastLevelUpTimestamp = " + 	e.player.lastLevelUpTimestamp.toLocaleString());
-	}
-	
-	var currLevel:PlayerLevel = e.player.currentLevel;
-	trace("currLevel.levelNumber = " + 		currLevel.levelNumber);
-	trace("currLevel.minXp = " + 			currLevel.minXp);
-	trace("currLevel.maxXp = " + 			currLevel.maxXp);
-	
-	var nextLevel:PlayerLevel = e.player.nextLevel;
-	trace("nextLevel.levelNumber = " + 		nextLevel.levelNumber);
-	trace("nextLevel.minXp = " + 			nextLevel.minXp);
-	trace("nextLevel.maxXp = " + 			nextLevel.maxXp);
+		if($file)
+		{
+			trace("use FileStream to load the File object: " + $file.nativePath);
+		}
+		else
+		{
+			trace("image is not available");
+		}
+	});
 }
 ```
+Look through the [asdoc](http://myflashlab.github.io/asdoc/com/myflashlab/air/extensions/googleGames/package-detail.html), and you will see different load methods which lets you load specefic images.
 
-If you are wondering how you can get the current player's email address or avatar image, you must read [Accessing Games REST API](https://github.com/myflashlab/GameServices-ANE/wiki/I.-Accessing-Games-REST-API). basically, if you wish to load ANY graphics like avatars, images or banners, you should use the REST API and find the related URL of what you are looking for. when you have the url, you can simply load or cache it in your game. read the documentation about [REST API here](https://developers.google.com/games/services/web/api/players/get).
+## Events & Listeners ##
+GamesServices ANE has many listeners which may or may not be dispatched based on which part of the API is called. One of the best ways to learn about these events is by looking at the [GamesEvents](http://myflashlab.github.io/asdoc/com/myflashlab/air/extensions/googleGames/GamesEvents.html) class. Checkout the asdoc and you will see that we have listed all the possible events that GameServices ANE may dispatch. Take [ACHIEVEMENT_LOAD_RESULT](http://myflashlab.github.io/asdoc/com/myflashlab/air/extensions/googleGames/GamesEvents.html#ACHIEVEMENT_LOAD_RESULT) as an example. The documentation says:
 
-**NOTE:** As you might have noticed, Game Services is showing a popup window every now and then, presenting important noties that are happening in your game. For example when you login, or when an achievement is unlocked or when a quest is completed, etc. It's worthy to mention that you can have control over the location of these popup windows! [read the asdoc here to learn more.](http://myflashlab.github.io/asdoc/com/myflashlab/air/extensions/gameServices/google/auth/ApiAuth.html#gravityForPopups)
-
-As the final note, you should always remember that call the other Game Services ANE API calls only after a successful signin-in. It's a good idea to check for the players login status using this property:
-
-```actionscript
-if (GameServices.google.auth.isLogin) // now call a Game Services API
 ```
+ Dispatches on relation to Games.achievements.load.
+
+    event.status
+    event.msg
+    event.achievements
+
+```
+This means that you may expect this event to be dispatched when you are calling the ```Games.achievements.load``` method. And when the event happens, you will have access to the mentioned three parameters.
+
+All the GameSservices events has a similar description which you will find very helpful when developng your game.
