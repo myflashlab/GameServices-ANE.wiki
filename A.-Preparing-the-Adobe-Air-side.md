@@ -15,11 +15,12 @@ Confirm if the list of ANEs in your manifest are as follow:
 
         <!-- Dependencies required by the GSignIn ANE -->
         <extensionID>com.myflashlab.air.extensions.dependency.overrideAir</extensionID>
-        <extensionID>com.myflashlab.air.extensions.dependency.androidSupport</extensionID>
+        <extensionID>com.myflashlab.air.extensions.dependency.androidSupport.arch</extensionID>
+        <extensionID>com.myflashlab.air.extensions.dependency.androidSupport.core</extensionID>
+        <extensionID>com.myflashlab.air.extensions.dependency.androidSupport.v4</extensionID>
+        <extensionID>com.myflashlab.air.extensions.dependency.googlePlayServices.auth</extensionID>
         <extensionID>com.myflashlab.air.extensions.dependency.googlePlayServices.base</extensionID>
         <extensionID>com.myflashlab.air.extensions.dependency.googlePlayServices.basement</extensionID>
-        <extensionID>com.myflashlab.air.extensions.dependency.googlePlayServices.auth.base</extensionID>
-        <extensionID>com.myflashlab.air.extensions.dependency.googlePlayServices.auth</extensionID>
         <extensionID>com.myflashlab.air.extensions.dependency.googlePlayServices.tasks</extensionID>
 
         <!-- gameServices ANE -->
@@ -35,11 +36,10 @@ Confirm if the list of ANEs in your manifest are as follow:
 If you have trouble implementing ANEs, you may find [these videos](https://www.youtube.com/watch?v=Oubsb_3F3ec&list=PL_mmSjScdnxnSDTMYb1iDX4LemhIJrt1O) helpful. In these videos, I have explained all different reasons that might have caused the crash. To help you even more, I can list some of the specefic mistakes that developers do when using this ANE:
 
 - Do NOT run the ANE on a simulator. Use a real device.
-- Compile in debug or captive mode. Shared compilation will fail on Android if the ```overrideAir.ane``` has been used.
-- Use the latest Adobe Air SDK always.
+- Use the latest Adobe AIR SDK always.
 
 ## Configuring the Air manifest .xml file ##
-It's time to set the Air manifest file so your app can correctly communicate with the Google Games Services servers. If you have not yet created your OAuth client ID explained in [Step 2](https://github.com/myflashlab/GameServices-ANE/wiki/02-Setting-up-Games-Services-in-Google-Play-Developer-Console), please go back and generate that ID first before continuing here. **Notice:** Make sure you have already setup GoogleSignIn ANE in your project.
+It's time to set the AIR manifest file so your app can correctly communicate with the Google Games Services servers. If you have not yet created your OAuth client ID explained in [Step 2](https://github.com/myflashlab/GameServices-ANE/wiki/02-Setting-up-Games-Services-in-Google-Play-Developer-Console), please go back and generate that ID first before continuing here. **Notice:** Make sure you have already setup GoogleSignIn ANE in your project.
 
 **Manifest setup**  
 
