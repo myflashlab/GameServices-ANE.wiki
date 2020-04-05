@@ -15,9 +15,9 @@ Confirm if the list of ANEs in your manifest are as follow:
 
         <!-- Dependencies required by the GSignIn ANE -->
         <extensionID>com.myflashlab.air.extensions.dependency.overrideAir</extensionID>
-        <extensionID>com.myflashlab.air.extensions.dependency.androidSupport.arch</extensionID>
-        <extensionID>com.myflashlab.air.extensions.dependency.androidSupport.core</extensionID>
-        <extensionID>com.myflashlab.air.extensions.dependency.androidSupport.v4</extensionID>
+        <extensionID>com.myflashlab.air.extensions.dependency.androidx.arch</extensionID>
+        <extensionID>com.myflashlab.air.extensions.dependency.androidx.core</extensionID>
+        <extensionID>com.myflashlab.air.extensions.dependency.androidx.lifecycle</extensionID>
         <extensionID>com.myflashlab.air.extensions.dependency.googlePlayServices.auth</extensionID>
         <extensionID>com.myflashlab.air.extensions.dependency.googlePlayServices.base</extensionID>
         <extensionID>com.myflashlab.air.extensions.dependency.googlePlayServices.basement</extensionID>
@@ -29,6 +29,7 @@ Confirm if the list of ANEs in your manifest are as follow:
         <!-- Dependencies required by the gameServices ANE -->
         <extensionID>com.myflashlab.air.extensions.dependency.googlePlayServices.games</extensionID>
         <extensionID>com.myflashlab.air.extensions.dependency.googlePlayServices.drive</extensionID>
+        <extensionID>com.myflashlab.air.extensions.dependency.androidx.design</extensionID>
 
     </extensions>
 ```
